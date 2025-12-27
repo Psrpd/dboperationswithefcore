@@ -1,4 +1,8 @@
 
+using DbOperationsEfCore.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
 namespace DbOperationsEfCore
 {
     public class Program
@@ -6,6 +10,8 @@ namespace DbOperationsEfCore
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddDbContext<ApDbContext>(Options => 
+            Options.UseSqlServer(builder.Configuration.GetConnectionString("AppDb")));
 
             // Add services to the container.
 
